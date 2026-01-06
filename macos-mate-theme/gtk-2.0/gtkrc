@@ -1,0 +1,92 @@
+# macOS-like GTK2 theme
+
+style "default"
+{
+    bg[NORMAL] = shade(1.02, "#f5f5f7")
+    bg[PRELIGHT] = shade(1.05, "#f5f5f7")
+    bg[SELECTED] = "#007aff"
+    bg[INSENSITIVE] = shade(0.95, "#f5f5f7")
+    fg[NORMAL] = "#000000"
+    fg[PRELIGHT] = "#000000"
+    fg[SELECTED] = "#ffffff"
+    fg[INSENSITIVE] = "#999999"
+
+    base[NORMAL] = "#ffffff"
+    base[SELECTED] = "#007aff"
+    text[NORMAL] = "#000000"
+    text[SELECTED] = "#ffffff"
+
+    engine "pixmap" { }
+}
+
+style "window"
+{
+    bg_pixmap[NORMAL] = "none"
+    bg[NORMAL] = shade(1.02, "#f5f5f7")
+}
+
+style "button"
+{
+    GtkButton::default-border = {0, 0, 0, 0}
+    GtkButton::default-outside-border = {0, 0, 0, 0}
+    GtkButton::inner-border = {4, 4, 4, 4}
+
+    bg[NORMAL] = "#ffffff"
+    bg[PRELIGHT] = "#f8f8f8"
+    bg[ACTIVE] = "#e8e8e8"
+
+    fg[NORMAL] = "#000000"
+    fg[PRELIGHT] = "#000000"
+    fg[ACTIVE] = "#000000"
+
+    xthickness = 1
+    ythickness = 1
+}
+
+style "entry"
+{
+    bg[NORMAL] = "#ffffff"
+    bg[ACTIVE] = "#ffffff"
+    bg[SELECTED] = "#007aff"
+    bg[PRELIGHT] = "#ffffff"
+
+    fg[NORMAL] = "#000000"
+    fg[SELECTED] = "#ffffff"
+
+    base[NORMAL] = "#ffffff"
+    base[SELECTED] = "#007aff"
+
+    xthickness = 4
+    ythickness = 4
+}
+
+style "menubar"
+{
+    bg[NORMAL] = "#f8f8f8"
+    bg[PRELIGHT] = "#e8e8e8"
+    fg[NORMAL] = "#000000"
+}
+
+style "menu"
+{
+    bg[NORMAL] = "#ffffff"
+    fg[NORMAL] = "#000000"
+}
+
+style "scrollbar"
+{
+    GtkScrollbar::slider-width = 8
+    GtkScrollbar::trough-border = 0
+
+    bg[NORMAL] = "none"
+    bg[PRELIGHT] = "#c0c0c0"
+    bg[ACTIVE] = "#a0a0a0"
+}
+
+class "*" style "default"
+class "GtkWindow" style "window"
+class "GtkButton" style "button"
+class "GtkEntry" style "entry"
+class "GtkMenuBar" style "menubar"
+class "GtkMenu" style "menu"
+class "GtkScrollbar" style "scrollbar"

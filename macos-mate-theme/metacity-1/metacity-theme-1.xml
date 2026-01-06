@@ -1,0 +1,123 @@
+<?xml version="1.0"?>
+<metacity_theme>
+<info>
+    <name>MacOS Theme</name>
+    <author>MATE Theme Creator</author>
+    <copyright>FreeBSD MATE</copyright>
+    <date>2026</date>
+    <description>MacOS style window decorations</description>
+</info>
+
+<!-- Размеры рамки окна -->
+<frame_geometry name="normal" rounded_top_left="10" rounded_top_right="10">
+    <distance name="left_width" value="1"/>
+    <distance name="right_width" value="1"/>
+    <distance name="bottom_height" value="1"/>
+    <distance name="top_height" value="32"/>
+    <distance name="title_vertical_pad" value="8"/>
+    <border name="title_border" left="10" right="10" top="0" bottom="0"/>
+    <border name="button_border" left="6" right="6" top="0" bottom="0"/>
+</frame_geometry>
+
+<frame_geometry name="max" rounded_top_left="0" rounded_top_right="0">
+    <distance name="left_width" value="0"/>
+    <distance name="right_width" value="0"/>
+    <distance name="bottom_height" value="0"/>
+    <distance name="top_height" value="32"/>
+    <distance name="title_vertical_pad" value="8"/>
+    <border name="title_border" left="10" right="10" top="0" bottom="0"/>
+    <border name="button_border" left="6" right="6" top="0" bottom="0"/>
+</frame_geometry>
+
+<!-- Цвета -->
+<colors>
+    <color name="frame_color" value="#f0f0f0"/>
+    <color name="title_color" value="#000000"/>
+    <color name="close_color" value="#ff5f57"/>
+    <color name="minimize_color" value="#ffbd2e"/>
+    <color name="maximize_color" value="#28ca42"/>
+</colors>
+
+<!-- Тень окна -->
+<draw_ops name="frame">
+    <rectangle color="frame_color" x="0" y="0" width="width" height="height" filled="true"/>
+    <line color="shade/frame_color/0.9" x1="0" y1="0" x2="width" y2="0"/>
+    <line color="shade/frame_color/1.1" x1="0" y1="height-1" x2="width" y2="height-1"/>
+</draw_ops>
+
+<!-- Заголовок окна -->
+<draw_ops name="title">
+    <gradient type="vertical" x="0" y="0" width="width" height="height">
+        <color value="shade/frame_color/1.1"/>
+        <color value="frame_color"/>
+    </gradient>
+</draw_ops>
+
+<!-- Кнопка закрытия -->
+<draw_ops name="close">
+    <circle color="close_color" x="width/2" y="height/2" radius="6" filled="true"/>
+</draw_ops>
+
+<draw_ops name="close_pressed">
+    <circle color="shade/close_color/0.8" x="width/2" y="height/2" radius="6" filled="true"/>
+</draw_ops>
+
+<draw_ops name="close_prelight">
+    <circle color="shade/close_color/1.1" x="width/2" y="height/2" radius="6" filled="true"/>
+</draw_ops>
+
+<!-- Кнопка сворачивания -->
+<draw_ops name="minimize">
+    <circle color="minimize_color" x="width/2" y="height/2" radius="6" filled="true"/>
+</draw_ops>
+
+<draw_ops name="minimize_pressed">
+    <circle color="shade/minimize_color/0.8" x="width/2" y="height/2" radius="6" filled="true"/>
+</draw_ops>
+
+<draw_ops name="minimize_prelight">
+    <circle color="shade/minimize_color/1.1" x="width/2" y="height/2" radius="6" filled="true"/>
+</draw_ops>
+
+<!-- Кнопка разворачивания -->
+<draw_ops name="maximize">
+    <circle color="maximize_color" x="width/2" y="height/2" radius="6" filled="true"/>
+</draw_ops>
+
+<draw_ops name="maximize_pressed">
+    <circle color="shade/maximize_color/0.8" x="width/2" y="height/2" radius="6" filled="true"/>
+</draw_ops>
+
+<draw_ops name="maximize_prelight">
+    <circle color="shade/maximize_color/1.1" x="width/2" y="height/2" radius="6" filled="true"/>
+</draw_ops>
+
+<!-- Макет кнопок (слева вверху как в macOS) -->
+<frame_style name="normal" geometry="normal">
+    <piece position="entire_background" draw_ops="frame"/>
+    <piece position="title" draw_ops="title"/>
+    <button function="close" state="normal" draw_ops="close"/>
+    <button function="close" state="pressed" draw_ops="close_pressed"/>
+    <button function="close" state="prelight" draw_ops="close_prelight"/>
+    <button function="minimize" state="normal" draw_ops="minimize"/>
+    <button function="minimize" state="pressed" draw_ops="minimize_pressed"/>
+    <button function="minimize" state="prelight" draw_ops="minimize_prelight"/>
+    <button function="maximize" state="normal" draw_ops="maximize"/>
+    <button function="maximize" state="pressed" draw_ops="maximize_pressed"/>
+    <button function="maximize" state="prelight" draw_ops="maximize_prelight"/>
+</frame_style>
+
+<frame_style name="max" geometry="max">
+    <piece position="entire_background" draw_ops="frame"/>
+    <piece position="title" draw_ops="title"/>
+    <button function="close" state="normal" draw_ops="close"/>
+    <button function="close" state="pressed" draw_ops="close_pressed"/>
+    <button function="close" state="prelight" draw_ops="close_prelight"/>
+    <button function="minimize" state="normal" draw_ops="minimize"/>
+    <button function="minimize" state="pressed" draw_ops="minimize_pressed"/>
+    <button function="minimize" state="prelight" draw_ops="minimize_prelight"/>
+    <button function="maximize" state="normal" draw_ops="maximize"/>
+    <button function="maximize" state="pressed" draw_ops="maximize_pressed"/>
+    <button function="maximize" state="prelight" draw_ops="maximize_prelight"/>
+</frame_style>
+</metacity_theme>
